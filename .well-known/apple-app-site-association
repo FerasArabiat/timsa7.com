@@ -1,0 +1,7 @@
+{
+  "applinks": {
+    "details": [
+      { "appIDs": ["W7LF5KFP3A.com.timsa7.liwan"], "components": [{ "/": "/liwan" }, { "/": "/liwan/*" }] }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.timsa7.liwan",
+      "sha256_cert_fingerprints": [
+        "42:0D:F8:E4:C8:81:AC:AB:12:2F:FD:21:1D:96:70:90:05:FF:1A:94:33:56:36:A8:87:83:53:22:08:73:F5:04",
+        "EF:51:7C:47:F2:E4:5A:09:13:AD:8B:D4:0D:A0:82:80:5D:E6:C8:49:00:98:E9:A3:06:A0:C8:D6:E3:31:53:D0"
+      ]
+    }
+  }
+]

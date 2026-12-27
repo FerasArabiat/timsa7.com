@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Link a device with Liwan</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #000; color: #fff; font: 17px/1.5 -apple-system, system-ui, "Segoe UI", Roboto, "Noto Sans Arabic", Arial, sans-serif; }
+  main { box-sizing: border-box; width: 100%; max-width: 468px; padding: 32px 24px; text-align: center; text-wrap: balance; }
+  img { display: block; width: 88px; height: 88px; margin: 0 auto 20px; border-radius: 20px; }
+  h1 { margin: 0 0 8px; font-size: 28px; line-height: 1.25; }
+  p { margin: 0 0 20px; color: #b9b9c0; }
+  a { display: block; margin: 12px 0; padding: 15px 20px; border-radius: 999px; background: #2c2c2e; color: #fff; font-weight: 600; text-decoration: none; }
+  a.main { background: #6e5bff; }
+  a.small { margin: 20px 0 0; padding: 8px; background: none; color: #b9b9c0; font-size: 15px; font-weight: 400; text-decoration: underline; }
+  a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .get { margin-top: 32px; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<main id="en">
+  <img src="icon.png" alt="">
+  <h1>Link a device with Liwan</h1>
+  <div class="with" hidden>
+    <p>Open Liwan here to link it with your other device.</p>
+    <a class="main open" href="#">Open Liwan</a>
+    <p class="get">Don’t have Liwan yet? Install it, then scan the code again.</p>
+  </div>
+  <p class="without">On your other device, open Liwan and go to Profile and settings, then Link a Device. Scan the code it shows with this phone.</p>
+  <a href="https://apps.apple.com/app/id6838856588">App Store</a>
+  <a href="https://play.google.com/store/apps/details?id=com.timsa7.liwan">Google Play</a>
+  <a class="small" href="/home/liwan/privacy-policy">Privacy policy</a>
+</main>
+<main id="ar" lang="ar" dir="rtl" hidden>
+  <img src="icon.png" alt="">
+  <h1>اربط جهازاً بليوان</h1>
+  <div class="with" hidden>
+    <p>افتح ليوان هنا لربطه بجهازك الآخر.</p>
+    <a class="main open" href="#">افتح ليوان</a>
+    <p class="get">ليس لديك ليوان بعد؟ ثبّته، ثم امسح الرمز من جديد.</p>
+  </div>
+  <p class="without">على جهازك الآخر، افتح ليوان وانتقل إلى <bdi>Profile and settings</bdi> ثم <bdi>Link a Device</bdi>، وامسح الرمز الذي يظهر بهذا الهاتف.</p>
+  <a href="https://apps.apple.com/app/id6838856588">App Store</a>
+  <a href="https://play.google.com/store/apps/details?id=com.timsa7.liwan">Google Play</a>
+  <a class="small" href="/home/liwan/privacy-policy#ar">سياسة الخصوصية</a>
+</main>
+<script>
+  var all = function(selector, fn) { Array.prototype.forEach.call(document.querySelectorAll(selector), fn); };
+  if (/^ar\b/i.test(navigator.language || '')) {
+    document.documentElement.lang = 'ar';
+    document.title = 'اربط جهازاً بليوان';
+    document.getElementById('en').hidden = true;
+    document.getElementById('ar').hidden = false;
+  }
+  // The code after # stays on this phone: a browser doesn't send it. It only goes on to the app.
+  if (/^#\d{6}\.[A-Za-z0-9_-]{22}$/.test(location.hash)) {
+    var code = location.hash;
+    all('.open', function(a) { a.href = 'com.timsa7.liwan://link' + code; });
+    all('.with', function(e) { e.hidden = false; });
+    all('.without', function(e) { e.hidden = true; });
+    history.replaceState(null, '', location.pathname);   // not kept in the browser's history
+  }
+</script>
+</body>
+</html>
