@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "made": "2026-12-27",
+  "films": 54191,
+  "series": 22476,
+  "arabic": 25521,
+  "rated": 11976,
+  "licence": {
+    "name": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "sources": [
+    {
+      "name": "Wikidata",
+      "url": "https://www.wikidata.org/",
+      "licence": "CC0 1.0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "used": "names, years, TMDB and IMDb numbers"
+    },
+    {
+      "name": "TVmaze",
+      "url": "https://www.tvmaze.com/",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "used": "ratings of series, with the number of the page they are from (https://www.tvmaze.com/shows/<number>), and names and years"
+    }
+  ],
+  "changes": "Chosen, joined and rearranged from the sources; notes in brackets such as “(film)” are taken off the names."
+}

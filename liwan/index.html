@@ -6,12 +6,12 @@
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Link a device with Liwan</title>
+<title>Liwan</title>
 <style>
   body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #000; color: #fff; font: 17px/1.5 -apple-system, system-ui, "Segoe UI", Roboto, "Noto Sans Arabic", Arial, sans-serif; }
   main { box-sizing: border-box; width: 100%; max-width: 468px; padding: 32px 24px; text-align: center; text-wrap: balance; }
   img { display: block; width: 88px; height: 88px; margin: 0 auto 20px; border-radius: 20px; }
-  h1 { margin: 0 0 8px; font-size: 28px; line-height: 1.25; }
+  h1 { margin: 0 0 8px; font-size: 28px; line-height: 1.25; overflow-wrap: anywhere; }
   p { margin: 0 0 20px; color: #b9b9c0; }
   a { display: block; margin: 12px 0; padding: 15px 20px; border-radius: 999px; background: #2c2c2e; color: #fff; font-weight: 600; text-decoration: none; }
   a.main { background: #6e5bff; }
@@ -22,48 +22,105 @@
 </style>
 </head>
 <body>
+<!-- data-for: which links an element is there for (the script's kinds; "none" is no link, or one that isn't ours) -->
 <main id="en">
   <img src="icon.png" alt="">
-  <h1>Link a device with Liwan</h1>
-  <div class="with" hidden>
-    <p>Open Liwan here to link it with your other device.</p>
-    <a class="main open" href="#">Open Liwan</a>
-    <p class="get">Don’t have Liwan yet? Install it, then scan the code again.</p>
-  </div>
-  <p class="without">On your other device, open Liwan and go to Profile and settings, then Link a Device. Scan the code it shows with this phone.</p>
-  <a href="https://apps.apple.com/app/id6838856588">App Store</a>
-  <a href="https://play.google.com/store/apps/details?id=com.timsa7.liwan">Google Play</a>
+  <h1 data-for="none link">Link a device with Liwan</h1>
+  <h1 data-for="movie series send" class="name" dir="auto" hidden></h1>
+  <h1 data-for="friend" hidden>A friend invited you</h1>
+  <p data-for="link" hidden>Open Liwan here to link it with your other device.</p>
+  <p data-for="movie" hidden>Somebody sent you this movie. Liwan looks for it in your own sources.</p>
+  <p data-for="series" hidden>Somebody sent you this show. Liwan looks for it in your own sources.</p>
+  <p data-for="send" hidden>Send it to somebody. Their Liwan looks for it in their own sources.</p>
+  <p data-for="friend" hidden>As friends in Liwan, each of you sees the movies and shows the other recommends. Liwan asks you before it adds anybody.</p>
+  <a class="main open" data-for="link movie series friend" href="#" hidden>Open Liwan</a>
+  <a class="main send" data-for="send" href="#" data-movie="You might like this movie." data-series="You might like this show." data-whatsapp="Send with WhatsApp" hidden>Send to Someone</a>
+  <p class="get" data-for="link" hidden>Don’t have Liwan yet? Install it, then scan the code again.</p>
+  <p class="get" data-for="movie series" hidden>Don’t have Liwan yet? Install it, then open the link again.</p>
+  <p class="get" data-for="friend" hidden>Don’t have Liwan yet? Install it, then open the invitation again.</p>
+  <p data-for="none">On your other device, open Liwan and go to Profile and settings, then Link a Device. Scan the code it shows with this phone.</p>
+  <a data-for="none link movie series friend" href="https://apps.apple.com/app/id6838856588">App Store</a>
+  <a data-for="none link movie series friend" href="https://play.google.com/store/apps/details?id=com.timsa7.liwan">Google Play</a>
   <a class="small" href="/home/liwan/privacy-policy">Privacy policy</a>
 </main>
 <main id="ar" lang="ar" dir="rtl" hidden>
   <img src="icon.png" alt="">
-  <h1>اربط جهازاً بليوان</h1>
-  <div class="with" hidden>
-    <p>افتح ليوان هنا لربطه بجهازك الآخر.</p>
-    <a class="main open" href="#">افتح ليوان</a>
-    <p class="get">ليس لديك ليوان بعد؟ ثبّته، ثم امسح الرمز من جديد.</p>
-  </div>
-  <p class="without">على جهازك الآخر، افتح ليوان وانتقل إلى <bdi>Profile and settings</bdi> ثم <bdi>Link a Device</bdi>، وامسح الرمز الذي يظهر بهذا الهاتف.</p>
-  <a href="https://apps.apple.com/app/id6838856588">App Store</a>
-  <a href="https://play.google.com/store/apps/details?id=com.timsa7.liwan">Google Play</a>
+  <h1 data-for="none link">اربط جهازاً بليوان</h1>
+  <h1 data-for="movie series send" class="name" dir="auto" hidden></h1>
+  <h1 data-for="friend" hidden>دعوة من صديق</h1>
+  <p data-for="link" hidden>افتح ليوان هنا لربطه بجهازك الآخر.</p>
+  <p data-for="movie" hidden>أرسل لك أحدهم هذا الفيلم. يبحث عنه ليوان في مصادرك أنت.</p>
+  <p data-for="series" hidden>أرسل لك أحدهم هذا المسلسل. يبحث عنه ليوان في مصادرك أنت.</p>
+  <p data-for="send" hidden>أرسله إلى من تريد، ويبحث عنه ليوان لديه في مصادره.</p>
+  <p data-for="friend" hidden>حين تصبحان صديقين في ليوان، يرى كل منكما ما يوصي به الآخر من أفلام ومسلسلات. يسألك ليوان قبل إضافة أي شخص.</p>
+  <a class="main open" data-for="link movie series friend" href="#" hidden>افتح ليوان</a>
+  <a class="main send" data-for="send" href="#" data-movie="قد يعجبك هذا الفيلم." data-series="قد يعجبك هذا المسلسل." data-whatsapp="أرسله عبر واتساب" hidden>أرسله إلى شخص</a>
+  <p class="get" data-for="link" hidden>ليس لديك ليوان بعد؟ ثبّته، ثم امسح الرمز من جديد.</p>
+  <p class="get" data-for="movie series" hidden>ليس لديك ليوان بعد؟ ثبّته، ثم افتح الرابط من جديد.</p>
+  <p class="get" data-for="friend" hidden>ليس لديك ليوان بعد؟ ثبّته، ثم افتح الدعوة من جديد.</p>
+  <p data-for="none">على جهازك الآخر، افتح ليوان وانتقل إلى <bdi>Profile and settings</bdi> ثم <bdi>Link a Device</bdi>، وامسح الرمز الذي يظهر بهذا الهاتف.</p>
+  <a data-for="none link movie series friend" href="https://apps.apple.com/app/id6838856588">App Store</a>
+  <a data-for="none link movie series friend" href="https://play.google.com/store/apps/details?id=com.timsa7.liwan">Google Play</a>
   <a class="small" href="/home/liwan/privacy-policy#ar">سياسة الخصوصية</a>
 </main>
 <script>
   var all = function(selector, fn) { Array.prototype.forEach.call(document.querySelectorAll(selector), fn); };
   if (/^ar\b/i.test(navigator.language || '')) {
     document.documentElement.lang = 'ar';
-    document.title = 'اربط جهازاً بليوان';
     document.getElementById('en').hidden = true;
     document.getElementById('ar').hidden = false;
   }
-  // The code after # stays on this phone: a browser doesn't send it. It only goes on to the app.
-  if (/^#\d{6}\.[A-Za-z0-9_-]{22}$/.test(location.hash)) {
-    var code = location.hash;
-    all('.open', function(a) { a.href = 'com.timsa7.liwan://link' + code; });
-    all('.with', function(e) { e.hidden = false; });
-    all('.without', function(e) { e.hidden = true; });
-    history.replaceState(null, '', location.pathname);   // not kept in the browser's history
+
+  // What follows # stays on this phone: a browser doesn't send it. It only goes on to the app, or into what the viewer
+  // sends. Anybody can write one, so only these shapes are taken, and a name is only ever shown as text.
+  var hash = location.hash;
+  var LINK = /^#\d{6}\.[A-Za-z0-9_-]{22}$/;
+  var FRIEND = /^#friend\.[A-Za-z0-9_-]{22}\.[A-Za-z0-9_-]{43}$/;
+  var TITLE = /^#(send\.)?(movie|series)\.((?:[A-Za-z0-9_~!'()*-]|%[0-9A-Fa-f]{2}){1,1900})(?:\.(\d{0,4})(?:\.\d{0,10})?)?$/;
+
+  var show = function(kind) {
+    all('[data-for]', function(e) { e.hidden = e.getAttribute('data-for').split(' ').indexOf(kind) === -1; });
+    all('.open', function(a) { a.href = 'com.timsa7.liwan://link' + hash; });
+  };
+
+  // The first 200 letters, '' when it can't be read. No line breaks, and nothing that turns the text beside it around.
+  var nameOf = function(part) {
+    try { part = decodeURIComponent(part); } catch (e) { return ''; }
+    part = part.replace(/[\u0000-\u001f\u007f-\u009f\u200e\u200f\u2028-\u202e\u2066-\u2069]/g, ' ').replace(/\s+/g, ' ').trim();
+    return part.slice(0, 200).replace(/[\ud800-\udbff]$/, '');   // not half a letter at the end
+  };
+
+  var title = TITLE.exec(hash);
+  var name = title ? nameOf(title[3]) : '';
+  if (name) {
+    if (/^[12]\d{3}$/.test(title[4] || '')) name += ' (' + title[4] + ')';
+    all('.name', function(e) { e.textContent = name; });
+    show(title[1] ? 'send' : title[2]);
+    // From a TV's QR code: this phone sends the title on, with its own share menu, or with WhatsApp where it has none.
+    if (title[1]) all('.send', function(a) {
+      var text = name + '\n' + a.getAttribute('data-' + title[2]);
+      var url = 'https://www.timsa7.com/liwan/#' + hash.slice('#send.'.length);
+      var whatsapp = function() {
+        a.href = 'https://wa.me/?text=' + encodeURIComponent(text + '\n' + url);
+        a.textContent = a.getAttribute('data-whatsapp');
+      };
+      if (!navigator.share) return whatsapp();
+      var menu = function(e) {
+        e.preventDefault();
+        navigator.share({ text: text, url: url }).catch(function(why) {
+          if (why && /^(AbortError|InvalidStateError)$/.test(why.name)) return;   // closed, or open already
+          a.removeEventListener('click', menu);
+          whatsapp();
+        });
+      };
+      a.addEventListener('click', menu);
+    });
+  } else if (LINK.test(hash) || FRIEND.test(hash)) {
+    show(LINK.test(hash) ? 'link' : 'friend');
+    history.replaceState(null, '', location.pathname);   // a key: not kept in the browser's history
   }
+  // Another link opened in the same tab changes only what follows #
+  window.addEventListener('hashchange', function() { location.reload(); });
 </script>
 </body>
 </html>

@@ -1,0 +1,8 @@
+Names of films and series, and TVmaze's ratings of series, for Liwan (https://www.timsa7.com/liwan/).
+
+Ratings and part of the series: TVmaze, https://www.tvmaze.com, CC BY-SA 4.0.
+Names, years and numbers: Wikidata, https://www.wikidata.org, CC0 1.0.
+
+Because of TVmaze's share these files as a whole are under CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/:
+use them for anything, name TVmaze with a link, say what you changed, and share the result under the same licence.
+They were selected, cut and put together from those two.
